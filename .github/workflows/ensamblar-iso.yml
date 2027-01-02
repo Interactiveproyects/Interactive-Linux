@@ -17,7 +17,7 @@ jobs:
           mkdir -p partes
           gh release download v1.1.0 --repo "${{ github.repository }}" --pattern '*.iso.part*' --dir partes
           echo "Cantidad de partes descargadas: $(ls partes | wc -l)"
-          test "$(ls partes | wc -l)" -eq 171
+          test "$(ls partes | wc -l)" -eq 49
 
       - name: Unir y verificar ISO
         run: |
@@ -25,7 +25,7 @@ jobs:
           ls -1 | LC_ALL=C sort > ../orden.txt
           cat $(cat ../orden.txt) > ../Interactive-Linux-1.1.0-iNiR-Lunar-Glass-x86_64.iso
           cd ..
-          echo "0f55deac7b9b850227edadddb6bfca272bbc53bed5039a97d62903854bf5c93b  Interactive-Linux-1.1.0-iNiR-Lunar-Glass-x86_64.iso" | sha256sum -c -
+          echo "8abcb461dbcccc10db29cb9dece6a12e64a771ce10d34066734373df3912369f  Interactive-Linux-1.1.0-iNiR-Lunar-Glass-x86_64.iso" | sha256sum -c -
           ls -l Interactive-Linux-1.1.0-iNiR-Lunar-Glass-x86_64.iso
 
       - name: Subir ISO al release
