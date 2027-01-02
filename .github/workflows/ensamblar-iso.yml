@@ -15,8 +15,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p partes
+          # Download all part assets explicitly
           gh release download v1.1.0 --repo "${{ github.repository }}" --pattern '*.iso.part*' --dir partes
           echo "Cantidad de partes descargadas: $(ls partes | wc -l)"
+          # If we got less than 49, download remaining individually
+          for i in $(seq -w 0 48); do
+            name="Interactive-Linux-1.1.0-iNiR-Lunar-Glass-x86_64.iso.part${i}"
+            if [ ! -f "partes/${name}" ]; then
+              echo "Descargando parte faltante: ${name}"
+              gh release download v1.1.0 --repo "${{ github.repository }}" --pattern "${name}" --dir partes
+            fi
+          done
+          echo "Total partes: $(ls partes | wc -l)"
           test "$(ls partes | wc -l)" -eq 49
 
       - name: Unir y verificar ISO
